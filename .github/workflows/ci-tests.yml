@@ -19,7 +19,12 @@ permissions:
 
 jobs:
   regression:
-    runs-on: ubuntu-latest
+    # Przypięte do 24.04: Playwright 1.54.2 (pin niżej, deterministyczne środowisko)
+    # nie ma buildów chromium pod ubuntu 26.04 — na ubuntu-latest instalacja
+    # przeglądarki pada przed startem testów (grudzień 2026). Podbicie Playwrighta
+    # tylko po to, żeby gonić najnowszy OS, psuje porównywalność pomiarów
+    # empirycznych — 24.04 to LTS wspierane do 2029.
+    runs-on: ubuntu-24.04
     timeout-minutes: 40   # zapas na miss cache playwright i wolniejszy runner; krok regresji ma wlasny timeout 1380 s
     steps:
       - name: Checkout repo (pełna historia — testy różnicowe robią git show)
